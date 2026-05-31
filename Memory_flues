@@ -1,0 +1,38 @@
+# to generate "random" number
+import random
+# to generate empathetic meaning of numbers
+from ai import call_gpt
+# what about a CONSTANT that will NEVER be a constant?  
+COMPUTER_NUMBER = random.randint(1,90)
+
+# why Egyptian?, Chinese , Greek ... or any other ancient civilisation
+# because they're full of meanings and ppl like anecdotes about anything.
+def ancient_ppl_num():
+    ancient_ppl= input("Numbers hold great significance in our lives, even appearing in our dreams.\n\n However, their interpretations often differ based on cultural beliefs and personal associations.\n\n   Which ancient civilization would you like to explore in relation to numbers — the Maya, Egyptians, Chinese, Greeks, or another topic?")
+    relation = call_gpt(f"hi,can u tell me how to spell this {COMPUTER_NUMBER} in {ancient_ppl} language,\n\n and what about the same {COMPUTER_NUMBER} linked to dreams based on cultural beliefs and personal associations of this country")
+    print("\n",relation)
+# 
+def ask_to_continue():
+    while True:
+        answer = input("\nDo you want to continue? You can ask me about anything you want!\n\n I'll show you the fascinating connections between your topic and numbers (yes/no): ")
+        if answer in ['yes', 'y']:
+            return True
+        elif answer in ['no', 'n']:
+            print("Thank you for using the program! Goodbye 👋")
+            return False
+        else:
+            print("Please answer with 'yes' or 'no'.")
+
+
+def main():
+    print(call_gpt("which model are you?"))
+    while True:
+        ancient_ppl_num()
+
+        if not ask_to_continue():
+                           break
+        
+    
+
+if __name__ == "__main__":
+    main()
